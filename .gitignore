@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.hypothesis/
+# never commit saves, keys or game files
+*.sav
+*.iso
+*.bin
+*.cue
+*.ps2
+*.dat
+SaveCrypt.cs
+BASLUS-*/

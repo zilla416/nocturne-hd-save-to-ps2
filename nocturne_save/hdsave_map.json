@@ -1,0 +1,2312 @@
+{
+	"about": "Map from one save record of Shin Megami Tensei III Nocturne HD Remaster (PC, decrypted with nocturne_save/hdsave.py) to the PS2 save block dds3GlobalWork_t. Offsets are in bytes from the start of a record (HD) or of the block (PS2); hd and ps2 are [offset, element width, count]. how: same = copy the bytes; int = whole numbers of another width (signed when signed is true; the converter refuses a value that does not fit); text = UTF-16LE characters (HD) to the PS2's big-endian name codes, ASCII only (Nme_Init.c:356-362 keeps codes below 0x80 as they are); struct:unit = repeated units mapped by structs.unit; zero = a group whose inner split is not known, all zero in the saves checked (the converter refuses non-zero bytes there); const = the PS2 gets value; hd_only = no PS2 place (dropped); ps2_only = no HD source (fill: template = keep the bytes of your own PS2 save, zero, load_sets = the game sets it on load, glyphs = name pictures rebuilt from the names). HD field names and their order: the HD game's own type list (smt3hd_Data/il2cpp_data/Metadata/global-metadata.dat, checked by tests/test_map.py when the game is installed). HD offsets: values in real saves (the same test). cite: [file, line, text] in the public decomp github.com/Megami-Decomps/smt3-decomp at commit 94a310382784f93e6b407fcfb707047b214935a5.",
+	"hd_size": 91150,
+	"ps2_size": 107792,
+	"structs": {
+		"unit": {
+			"hd_size": 270,
+			"ps2_size": 236,
+			"rows": [
+				{
+					"name": "flag",
+					"hd_fields": [
+						"flag"
+					],
+					"hd": [
+						"0x0",
+						4,
+						1
+					],
+					"ps2": [
+						"0x0",
+						4,
+						1
+					],
+					"how": "same",
+					"why": "0 for an empty slot in every unit of both saves",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							89,
+							"/* 0x00 */ u32 flag;"
+						]
+					]
+				},
+				{
+					"name": "id",
+					"hd_fields": [
+						"id"
+					],
+					"hd": [
+						"0x4",
+						2,
+						1
+					],
+					"ps2": [
+						"0x4",
+						2,
+						1
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							90,
+							"/* 0x04 */ u16 id;"
+						]
+					]
+				},
+				{
+					"name": "hp",
+					"hd_fields": [
+						"hp"
+					],
+					"hd": [
+						"0x6",
+						2,
+						1
+					],
+					"ps2": [
+						"0x6",
+						2,
+						1
+					],
+					"how": "same",
+					"why": "the hero's 607/607 in save 0",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							91,
+							"/* 0x06 */ u16 hp;"
+						]
+					]
+				},
+				{
+					"name": "maxhp",
+					"hd_fields": [
+						"maxhp"
+					],
+					"hd": [
+						"0x8",
+						2,
+						1
+					],
+					"ps2": [
+						"0x8",
+						2,
+						1
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							92,
+							"/* 0x08 */ u16 maxhp;"
+						]
+					]
+				},
+				{
+					"name": "mp",
+					"hd_fields": [
+						"mp"
+					],
+					"hd": [
+						"0xA",
+						2,
+						1
+					],
+					"ps2": [
+						"0xA",
+						2,
+						1
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							93,
+							"/* 0x0A */ u16 mp;"
+						]
+					]
+				},
+				{
+					"name": "maxmp",
+					"hd_fields": [
+						"maxmp"
+					],
+					"hd": [
+						"0xC",
+						2,
+						1
+					],
+					"ps2": [
+						"0xC",
+						2,
+						1
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							94,
+							"/* 0x0C */ u16 maxmp;"
+						]
+					]
+				},
+				{
+					"name": "badstatus",
+					"hd_fields": [
+						"badstatus"
+					],
+					"hd": [
+						"0xE",
+						2,
+						1
+					],
+					"ps2": [
+						"0xE",
+						2,
+						1
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							95,
+							"/* 0x0E */ u16 badstatus;"
+						]
+					]
+				},
+				{
+					"name": "exp",
+					"hd_fields": [
+						"exp"
+					],
+					"hd": [
+						"0x10",
+						4,
+						1
+					],
+					"ps2": [
+						"0x10",
+						4,
+						1
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							96,
+							"/* 0x10 */ u32 exp;"
+						]
+					]
+				},
+				{
+					"name": "level",
+					"hd_fields": [
+						"level"
+					],
+					"hd": [
+						"0x14",
+						2,
+						1
+					],
+					"ps2": [
+						"0x14",
+						2,
+						1
+					],
+					"how": "same",
+					"why": "the hero's level equals the save header's Lv in both saves",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							97,
+							"/* 0x14 */ u16 level;"
+						]
+					]
+				},
+				{
+					"name": "param",
+					"hd_fields": [
+						"param"
+					],
+					"hd": [
+						"0x16",
+						1,
+						6
+					],
+					"ps2": [
+						"0x16",
+						1,
+						6
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							98,
+							"/* 0x16 */ s8 param[6];"
+						]
+					]
+				},
+				{
+					"name": "skillparam",
+					"hd_fields": [
+						"skillparam"
+					],
+					"hd": [
+						"0x1C",
+						1,
+						6
+					],
+					"ps2": [
+						"0x1C",
+						1,
+						6
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							99,
+							"/* 0x1C */ s8 skillparam[6];"
+						]
+					]
+				},
+				{
+					"name": "uniqueid",
+					"hd_fields": [
+						"uniqueid"
+					],
+					"hd": [
+						"0x22",
+						2,
+						1
+					],
+					"ps2": [
+						"0x22",
+						2,
+						1
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							100,
+							"/* 0x22 */ u16 uniqueid;"
+						]
+					]
+				},
+				{
+					"name": "reserve1",
+					"hd_fields": [
+						"reserve1"
+					],
+					"hd": [
+						"0x24",
+						2,
+						1
+					],
+					"ps2": [
+						"0x24",
+						2,
+						1
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							101,
+							"/* 0x24 */ u16 reserve1;"
+						]
+					]
+				},
+				{
+					"name": "reserve2",
+					"hd_fields": [
+						"reserve2"
+					],
+					"hd": [
+						"0x26",
+						2,
+						1
+					],
+					"ps2": [
+						"0x26",
+						2,
+						1
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							102,
+							"/* 0x26 */ u16 reserve2;"
+						]
+					]
+				},
+				{
+					"name": "namecode",
+					"hd_fields": [
+						"namecode"
+					],
+					"hd": [
+						"0x28",
+						1,
+						8
+					],
+					"ps2": [
+						"0x28",
+						1,
+						16
+					],
+					"how": "zero",
+					"why": "8 HD bytes against 16 PS2 bytes; zero in every unit of both saves and in the hero of the PS2 save checked; the HD element width is not known",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							103,
+							"/* 0x28 */ u16 namecode[8];"
+						]
+					]
+				},
+				{
+					"name": "skillcnt",
+					"hd_fields": [
+						"skillcnt"
+					],
+					"hd": [
+						"0x30",
+						4,
+						1
+					],
+					"ps2": [
+						"0x38",
+						2,
+						1
+					],
+					"how": "int",
+					"why": "equals the number of skills in every used unit of both saves",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							104,
+							"/* 0x38 */ u16 skillcnt;"
+						]
+					]
+				},
+				{
+					"name": "skill",
+					"hd_fields": [
+						"skill"
+					],
+					"hd": [
+						"0x34",
+						4,
+						24
+					],
+					"ps2": [
+						"0x3A",
+						2,
+						24
+					],
+					"how": "int",
+					"why": "4 bytes per skill in the HD record; the counted skills come first",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							105,
+							"/* 0x3A */ u16 skill[24];"
+						]
+					]
+				},
+				{
+					"name": "nowcommand..prevtform",
+					"hd_fields": [
+						"nowcommand",
+						"nowindex",
+						"nowtarea",
+						"nowtform",
+						"prevcommand",
+						"previndex",
+						"prevtarea",
+						"prevtform"
+					],
+					"hd": [
+						"0x94",
+						2,
+						8
+					],
+					"ps2": [
+						"0x6A",
+						2,
+						8
+					],
+					"how": "same",
+					"why": "empty units of both saves hold -1 just in prevtarea and prevtform (HD 0xA0 to 0xA3)",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							106,
+							"/* 0x6A */ s16 nowcommand;"
+						],
+						[
+							"decomp/include/newdata.h",
+							113,
+							"/* 0x78 */ s16 prevtform;"
+						]
+					]
+				},
+				{
+					"name": "mitamaparam",
+					"hd_fields": [
+						"mitamaparam"
+					],
+					"hd": [
+						"0xA4",
+						1,
+						6
+					],
+					"ps2": [
+						"0x7A",
+						1,
+						6
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							114,
+							"/* 0x7A */ s8 mitamaparam[6];"
+						]
+					]
+				},
+				{
+					"name": "levelupparam",
+					"hd_fields": [
+						"levelupparam"
+					],
+					"hd": [
+						"0xAA",
+						1,
+						6
+					],
+					"ps2": [
+						"0x80",
+						1,
+						6
+					],
+					"how": "same",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							115,
+							"/* 0x80 */ s8 levelupparam[6];"
+						]
+					]
+				},
+				{
+					"name": "keisyoskill",
+					"hd_fields": [
+						"keisyoskill"
+					],
+					"hd": [
+						"0xB0",
+						2,
+						24
+					],
+					"ps2": [
+						"0x86",
+						2,
+						24
+					],
+					"how": "same",
+					"why": "skill numbers, 2 bytes each, at the front of the list in the demons of both saves",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							116,
+							"/* 0x86 */ u16 keisyoskill[24];"
+						]
+					]
+				},
+				{
+					"name": "keiattr..fullnamecode",
+					"hd_fields": [
+						"keiattr",
+						"hensinmae",
+						"getdevilhearts",
+						"hensinmaeexp",
+						"fullnamecode"
+					],
+					"hd": [
+						"0xE0",
+						1,
+						46
+					],
+					"ps2": [
+						"0xB6",
+						1,
+						54
+					],
+					"how": "zero",
+					"why": "46 HD bytes against 54 PS2 bytes; zero in every unit of both saves; the split inside is not known",
+					"cite": [
+						[
+							"decomp/include/newdata.h",
+							117,
+							"/* 0xB6 */ u8 keiattr[24];"
+						],
+						[
+							"decomp/include/newdata.h",
+							121,
+							"/* 0xDC */ u16 fullnamecode[8];"
+						]
+					]
+				}
+			]
+		}
+	},
+	"rows": [
+		{
+			"name": "GameFileInfo.verstr",
+			"hd_fields": [
+				"GameFileInfo.verstr"
+			],
+			"hd": [
+				"0x0",
+				1,
+				3
+			],
+			"ps2": [
+				"0x0",
+				1,
+				3
+			],
+			"how": "same",
+			"why": "VER in both",
+			"cite": [
+				[
+					"decomp/include/field.h",
+					306,
+					"u8 verstr[3];"
+				]
+			]
+		},
+		{
+			"name": "GameFileInfo.ver",
+			"hd_fields": [
+				"GameFileInfo.ver"
+			],
+			"hd": [
+				"0x3",
+				2,
+				1
+			],
+			"ps2": [
+				"0x3",
+				1,
+				1
+			],
+			"how": "const",
+			"value": 5,
+			"hd_expect": 7,
+			"why": "the PS2 game writes 5 and copies a version-5 file whole; versions 1 to 4 are converted on load",
+			"cite": [
+				[
+					"decomp/src/smt3/mc/slMain.c",
+					2025,
+					"SL_FILE_HEAD->ver = 5;"
+				],
+				[
+					"decomp/src/smt3/mc/slMain.c",
+					675,
+					"} else if (version_convert_ver == 4) {"
+				]
+			]
+		},
+		{
+			"name": "GameFileInfo.TmnlMode",
+			"hd_fields": [
+				"GameFileInfo.TmnlMode"
+			],
+			"hd": [
+				"0x5",
+				2,
+				1
+			],
+			"ps2": [
+				"0x4",
+				1,
+				1
+			],
+			"how": "int",
+			"why": "equals fldSave.tmnltype in both saves",
+			"cite": [
+				[
+					"decomp/include/field.h",
+					308,
+					"u8 TmnlMode;"
+				],
+				[
+					"decomp/src/smt3/mc/slMain.c",
+					2026,
+					"SL_FILE_HEAD->TmnlMode = DDS3_GBWK->previewX;"
+				]
+			]
+		},
+		{
+			"name": "GameFileInfo.TmnlId",
+			"hd_fields": [
+				"GameFileInfo.TmnlId"
+			],
+			"hd": [
+				"0x7",
+				2,
+				1
+			],
+			"ps2": [
+				"0x5",
+				1,
+				1
+			],
+			"how": "int",
+			"why": "equals fldSave.tmnlid in both saves",
+			"cite": [
+				[
+					"decomp/include/field.h",
+					309,
+					"u8 TmnlId;"
+				]
+			]
+		},
+		{
+			"name": "GameFileInfo.Lv",
+			"hd_fields": [
+				"GameFileInfo.Lv"
+			],
+			"hd": [
+				"0x9",
+				2,
+				1
+			],
+			"ps2": [
+				"0x6",
+				1,
+				1
+			],
+			"how": "int",
+			"why": "equals the hero's level in both saves",
+			"cite": [
+				[
+					"decomp/include/field.h",
+					310,
+					"u8 Lv;"
+				],
+				[
+					"decomp/src/smt3/mc/slMain.c",
+					2028,
+					"SL_FILE_HEAD->Lv = datGetPlayerLevel();"
+				]
+			]
+		},
+		{
+			"name": "GameFileInfo.mode",
+			"hd_fields": [
+				"GameFileInfo.mode"
+			],
+			"hd": [
+				"0xB",
+				2,
+				1
+			],
+			"ps2": [
+				"0x7",
+				1,
+				1
+			],
+			"how": "int",
+			"cite": [
+				[
+					"decomp/include/field.h",
+					311,
+					"u8 mode;"
+				],
+				[
+					"decomp/src/smt3/mc/slMain.c",
+					2031,
+					"SL_FILE_HEAD->mode = 1;"
+				]
+			]
+		},
+		{
+			"name": "GameFileInfo.PlayTime",
+			"hd_fields": [
+				"GameFileInfo.PlayTime"
+			],
+			"hd": [
+				"0xD",
+				4,
+				1
+			],
+			"ps2": [
+				"0x8",
+				4,
+				1
+			],
+			"how": "same",
+			"why": "one less than playtime in both saves; the PS2 shows it as hours of 108000 ticks (30 a second); the HD tick rate is not checked",
+			"cite": [
+				[
+					"decomp/include/field.h",
+					312,
+					"s32 PlayTime;"
+				],
+				[
+					"decomp/src/smt3/mc/slMain.c",
+					2540,
+					"time / 108000"
+				]
+			]
+		},
+		{
+			"name": "GameFileInfo.endcnt",
+			"hd_fields": [
+				"GameFileInfo.endcnt"
+			],
+			"hd": [
+				"0x11",
+				2,
+				1
+			],
+			"ps2": [
+				"0xC",
+				2,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/field.h",
+					313,
+					"union { struct { u16 endcnt; u16 newfile; }; s32 endCounterWord; };"
+				]
+			]
+		},
+		{
+			"name": "GameFileInfo.newfile",
+			"hd_fields": [
+				"GameFileInfo.newfile"
+			],
+			"hd": [
+				"0x13",
+				2,
+				1
+			],
+			"ps2": [
+				"0xE",
+				2,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/field.h",
+					313,
+					"union { struct { u16 endcnt; u16 newfile; }; s32 endCounterWord; };"
+				]
+			]
+		},
+		{
+			"name": "GameFileInfo.cname_code",
+			"hd_fields": [
+				"GameFileInfo.cname_code"
+			],
+			"hd": [
+				"0x15",
+				2,
+				16
+			],
+			"ps2": [
+				"0x10",
+				2,
+				10
+			],
+			"how": "text",
+			"strings": 1,
+			"why": "the hero's short name; the same text as cname_code00 in both saves; the PS2 copies it from nameCode[0x88] on save",
+			"cite": [
+				[
+					"decomp/include/field.h",
+					314,
+					"slFileWork_t work;"
+				],
+				[
+					"decomp/include/field.h",
+					302,
+					"s32 w[5];"
+				],
+				[
+					"decomp/src/smt3/mc/slMain.c",
+					2039,
+					"memcpy(&SL_FILE_HEAD->work, &DDS3_GBWK->nameCode[0x88], sizeof(SL_FILE_HEAD->work));"
+				]
+			]
+		},
+		{
+			"name": "GameFileInfo.cname_nums",
+			"hd_fields": [
+				"GameFileInfo.cname_nums"
+			],
+			"hd": [
+				"0x35",
+				1,
+				1
+			],
+			"ps2": [
+				"0x24",
+				1,
+				1
+			],
+			"how": "same",
+			"why": "the short name's length in both saves; whether the HD field is 1 or 2 bytes is not known (the next byte is zero)",
+			"cite": [
+				[
+					"decomp/include/field.h",
+					315,
+					"u8 autoMapOpen;"
+				],
+				[
+					"decomp/src/smt3/mc/slMain.c",
+					2040,
+					"SL_FILE_HEAD->autoMapOpen = DDS3_GBWK->nameCode[0xD8];"
+				]
+			]
+		},
+		{
+			"name": "GameFileInfo.pad3..end_list",
+			"hd_fields": [
+				"GameFileInfo.pad3",
+				"GameFileInfo.dante_mode",
+				"GameFileInfo.end_list"
+			],
+			"hd": [
+				"0x36",
+				1,
+				40
+			],
+			"ps2": [
+				"0x25",
+				1,
+				15
+			],
+			"how": "zero",
+			"why": "zero in both saves; pad3 has 15 entries like the PS2's 15 bytes; dante_mode and end_list are HD-only; the split inside is not known",
+			"cite": [
+				[
+					"decomp/include/field.h",
+					316,
+					"u8 autoMapOpenEX[15];"
+				]
+			]
+		},
+		{
+			"name": "memHandle",
+			"hd_fields": [],
+			"hd": null,
+			"ps2": [
+				"0x34",
+				4,
+				1
+			],
+			"how": "ps2_only",
+			"fill": "zero",
+			"why": "a pointer; the load overwrites it",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					138,
+					"sdfMemHandle_t *memHandle;"
+				],
+				[
+					"decomp/src/smt3/mc/slMain.c",
+					687,
+					"DDS3_GBWK->memHandle = handle;"
+				]
+			]
+		},
+		{
+			"name": "runtime",
+			"hd_fields": [
+				"runtime"
+			],
+			"hd": [
+				"0x5E",
+				4,
+				1
+			],
+			"ps2": [
+				"0x38",
+				4,
+				1
+			],
+			"how": "same",
+			"why": "counts up with playtime, equal to it in both saves",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					139,
+					"s32 unk38;"
+				],
+				[
+					"decomp/src/smt3/kernel/dds3GlobalWork.c",
+					195,
+					"DDS3_GBWK->unk38++;"
+				]
+			]
+		},
+		{
+			"name": "playtime",
+			"hd_fields": [
+				"playtime"
+			],
+			"hd": [
+				"0x62",
+				4,
+				1
+			],
+			"ps2": [
+				"0x3C",
+				4,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					140,
+					"s32 playtime;"
+				],
+				[
+					"decomp/src/smt3/kernel/dds3GlobalWork.c",
+					196,
+					"DDS3_GBWK->playtime += SDF_FRAME_DUE();"
+				]
+			]
+		},
+		{
+			"name": "IntVariable",
+			"hd_fields": [
+				"IntVariable"
+			],
+			"hd": [
+				"0x66",
+				4,
+				256
+			],
+			"ps2": [
+				"0x40",
+				4,
+				256
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					141,
+					"s32 integers[256];"
+				]
+			]
+		},
+		{
+			"name": "FloatVariable",
+			"hd_fields": [
+				"FloatVariable"
+			],
+			"hd": [
+				"0x466",
+				4,
+				256
+			],
+			"ps2": [
+				"0x440",
+				4,
+				256
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					142,
+					"f32 floats[256];"
+				]
+			]
+		},
+		{
+			"name": "EventBit",
+			"hd_fields": [
+				"EventBit"
+			],
+			"hd": [
+				"0x866",
+				4,
+				128
+			],
+			"ps2": [
+				"0x840",
+				4,
+				128
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					143,
+					"u32 EventBit[128];"
+				]
+			]
+		},
+		{
+			"name": "Moon.Stat",
+			"hd_fields": [
+				"Moon.Stat"
+			],
+			"hd": [
+				"0xA66",
+				4,
+				1
+			],
+			"ps2": [
+				"0xA40",
+				1,
+				1
+			],
+			"how": "int",
+			"why": "the HD widens the PS2's four moon bytes to 4 each; the float that follows is the moon timer in both",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					144,
+					"u8 moonFlags;"
+				]
+			]
+		},
+		{
+			"name": "Moon.Age",
+			"hd_fields": [
+				"Moon.Age"
+			],
+			"hd": [
+				"0xA6A",
+				4,
+				1
+			],
+			"ps2": [
+				"0xA41",
+				1,
+				1
+			],
+			"how": "int",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					145,
+					"u8 moonPhase;"
+				]
+			]
+		},
+		{
+			"name": "Moon.TakaraCnt",
+			"hd_fields": [
+				"Moon.TakaraCnt"
+			],
+			"hd": [
+				"0xA6E",
+				4,
+				1
+			],
+			"ps2": [
+				"0xA42",
+				1,
+				1
+			],
+			"how": "int",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					146,
+					"u8 unkA42[2];"
+				]
+			]
+		},
+		{
+			"name": "Moon.pub",
+			"hd_fields": [
+				"Moon.pub"
+			],
+			"hd": [
+				"0xA72",
+				4,
+				1
+			],
+			"ps2": [
+				"0xA43",
+				1,
+				1
+			],
+			"how": "int",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					146,
+					"u8 unkA42[2];"
+				]
+			]
+		},
+		{
+			"name": "Moon.MoveCnt",
+			"hd_fields": [
+				"Moon.MoveCnt"
+			],
+			"hd": [
+				"0xA76",
+				4,
+				1
+			],
+			"ps2": [
+				"0xA44",
+				4,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					147,
+					"f32 moonTimer;"
+				]
+			]
+		},
+		{
+			"name": "maka",
+			"hd_fields": [
+				"maka"
+			],
+			"hd": [
+				"0xA7A",
+				4,
+				1
+			],
+			"ps2": [
+				"0xA48",
+				4,
+				1
+			],
+			"how": "same",
+			"why": "Macca",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					148,
+					"s32 maka;"
+				]
+			]
+		},
+		{
+			"name": "stat",
+			"hd_fields": [
+				"stat"
+			],
+			"hd": [
+				"0xA7E",
+				4,
+				1
+			],
+			"ps2": [
+				"0xA4C",
+				4,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					149,
+					"u32 maFlags;"
+				]
+			]
+		},
+		{
+			"name": "maxstock",
+			"hd_fields": [
+				"maxstock"
+			],
+			"hd": [
+				"0xA82",
+				4,
+				1
+			],
+			"ps2": [
+				"0xA50",
+				4,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					152,
+					"struct { u32 unitPrefix; datUnitWork_t unitwork[16]; };"
+				]
+			]
+		},
+		{
+			"name": "unitwork",
+			"hd_fields": [
+				"unitwork"
+			],
+			"hd": [
+				"0xA86",
+				270,
+				16
+			],
+			"ps2": [
+				"0xA54",
+				236,
+				16
+			],
+			"how": "struct:unit",
+			"why": "the hero's HP at HD 0xA8C; one unit every 270 bytes",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					152,
+					"struct { u32 unitPrefix; datUnitWork_t unitwork[16]; };"
+				]
+			]
+		},
+		{
+			"name": "stocklist",
+			"hd_fields": [
+				"stocklist"
+			],
+			"hd": [
+				"0x1B66",
+				4,
+				16
+			],
+			"ps2": [
+				"0x1914",
+				1,
+				16
+			],
+			"how": "int",
+			"why": "unit slot numbers, 4 bytes each in the HD; the PS2 reads them as bytes",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					159,
+					"s8 stock[16];"
+				],
+				[
+					"decomp/src/smt3/code_0022C578.c",
+					1680,
+					"stockIndex = (u8)DDS3_GBWK->stock[i];"
+				]
+			]
+		},
+		{
+			"name": "stockcnt",
+			"hd_fields": [
+				"stockcnt"
+			],
+			"hd": [
+				"0x1BA6",
+				4,
+				1
+			],
+			"ps2": [
+				"0x1924",
+				4,
+				1
+			],
+			"how": "same",
+			"why": "equals the number of used units in both saves",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					167,
+					"struct { s32 stockCount; u8 stockRemainder[160]; };"
+				]
+			]
+		},
+		{
+			"name": "item",
+			"hd_fields": [
+				"item"
+			],
+			"hd": [
+				"0x1BAA",
+				1,
+				160
+			],
+			"ps2": [
+				"0x1928",
+				1,
+				160
+			],
+			"how": "same",
+			"why": "item counts; boss_press's run of -1 starts right after 160 bytes",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					168,
+					"struct { u8 stockCountBytes[4]; u8 itemQuantity[160]; };"
+				]
+			]
+		},
+		{
+			"name": "boss_press",
+			"hd_fields": [
+				"boss_press00..39"
+			],
+			"hd": [
+				"0x1C4A",
+				4,
+				80
+			],
+			"ps2": [
+				"0x19C8",
+				2,
+				80
+			],
+			"how": "int",
+			"signed": true,
+			"why": "a run of 320 bytes of -1 in both saves: 40 pairs of 4-byte values; the PS2 copies 0xA0 bytes",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					171,
+					"s16 boss_press[40][2];"
+				],
+				[
+					"decomp/src/smt3/kernel/dds3GlobalWork.c",
+					268,
+					"DDS3_GBWK->boss_press, 0xA0);"
+				]
+			]
+		},
+		{
+			"name": "ps2_1A68",
+			"hd_fields": [],
+			"hd": null,
+			"ps2": [
+				"0x1A68",
+				1,
+				576
+			],
+			"how": "ps2_only",
+			"fill": "zero",
+			"why": "no HD field between boss_press and syakkincnt; zero in the PS2 save checked; the only PS2 code found in this span reads 0x1CA8 on",
+			"cite": [
+				[
+					"decomp/src/smt3/newbattle/NbNegoFlowOne.c",
+					597,
+					"EE_ADDR_S(DDS3_GBWK) + 0x1CA8));"
+				]
+			]
+		},
+		{
+			"name": "syakkincnt",
+			"hd_fields": [
+				"syakkincnt"
+			],
+			"hd": [
+				"0x1D8A",
+				1,
+				64
+			],
+			"ps2": [
+				"0x1CA8",
+				1,
+				64
+			],
+			"how": "same",
+			"why": "one byte per demon race; the PS2 indexes 0x1CA8 by race, and negoques follows 64 bytes later in both",
+			"cite": [
+				[
+					"decomp/src/smt3/newbattle/NbNegoFlowOne.c",
+					597,
+					"EE_ADDR_S(DDS3_GBWK) + 0x1CA8));"
+				]
+			]
+		},
+		{
+			"name": "negoques",
+			"hd_fields": [
+				"negoques"
+			],
+			"hd": [
+				"0x1DCA",
+				1,
+				4
+			],
+			"ps2": [
+				"0x1CE8",
+				1,
+				4
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					173,
+					"u8 negoques[4];"
+				],
+				[
+					"decomp/src/smt3/newbattle/NbNegoFlowFullMoon.c",
+					352,
+					"+ 0x1CE8)); /* &negoques[q]"
+				]
+			]
+		},
+		{
+			"name": "kotowari",
+			"hd_fields": [
+				"kotowari"
+			],
+			"hd": [
+				"0x1DCE",
+				1,
+				4
+			],
+			"ps2": [
+				"0x1CEC",
+				1,
+				4
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					174,
+					"u8 kotowari[4];"
+				]
+			]
+		},
+		{
+			"name": "wakimi_id",
+			"hd_fields": [
+				"wakimi_id"
+			],
+			"hd": [
+				"0x1DD2",
+				2,
+				1
+			],
+			"ps2": [
+				"0x1CF0",
+				2,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					175,
+					"u16 wakimi_id;"
+				]
+			]
+		},
+		{
+			"name": "bouga_cnt",
+			"hd_fields": [
+				"bouga_cnt"
+			],
+			"hd": [
+				"0x1DD4",
+				2,
+				1
+			],
+			"ps2": [
+				"0x1CF2",
+				2,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					176,
+					"u16 bouga_cnt;"
+				]
+			]
+		},
+		{
+			"name": "encountkyori",
+			"hd_fields": [
+				"encountkyori"
+			],
+			"hd": [
+				"0x1DD6",
+				4,
+				1
+			],
+			"ps2": [
+				"0x1CF4",
+				4,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					177,
+					"f32 encountkyori;"
+				]
+			]
+		},
+		{
+			"name": "encountcnt",
+			"hd_fields": [
+				"encountcnt"
+			],
+			"hd": [
+				"0x1DDA",
+				2,
+				1
+			],
+			"ps2": [
+				"0x1CF8",
+				2,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					178,
+					"u16 encountCount;"
+				]
+			]
+		},
+		{
+			"name": "heartsequip",
+			"hd_fields": [
+				"heartsequip"
+			],
+			"hd": [
+				"0x1DDC",
+				1,
+				1
+			],
+			"ps2": [
+				"0x1CFA",
+				1,
+				1
+			],
+			"how": "same",
+			"why": "the worn Magatama, one of the hearts list in both saves",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					179,
+					"union { u8 heartsequip; u8 equipHearts; };"
+				]
+			]
+		},
+		{
+			"name": "hearts",
+			"hd_fields": [
+				"hearts"
+			],
+			"hd": [
+				"0x1DDD",
+				1,
+				64
+			],
+			"ps2": [
+				"0x1CFB",
+				1,
+				64
+			],
+			"how": "same",
+			"why": "the Magatama list; its length equals heartscnt in both saves",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					182,
+					"u8 hearts[0x80];"
+				],
+				[
+					"decomp/include/newdata.h",
+					187,
+					"struct { u8 unk_01CFB[0x40]; u8 heartsskcnt[64]; };"
+				]
+			]
+		},
+		{
+			"name": "heartsskcnt",
+			"hd_fields": [
+				"heartsskcnt"
+			],
+			"hd": [
+				"0x1E1D",
+				1,
+				64
+			],
+			"ps2": [
+				"0x1D3B",
+				1,
+				64
+			],
+			"how": "same",
+			"why": "its low 7 bits equal the skills in each hearts_sk row in both saves",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					187,
+					"struct { u8 unk_01CFB[0x40]; u8 heartsskcnt[64]; };"
+				]
+			]
+		},
+		{
+			"name": "heartscnt",
+			"hd_fields": [
+				"heartscnt"
+			],
+			"hd": [
+				"0x1E5D",
+				1,
+				1
+			],
+			"ps2": [
+				"0x1D7B",
+				1,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					183,
+					"u8 heartscnt;"
+				]
+			]
+		},
+		{
+			"name": "nameData",
+			"hd_fields": [],
+			"hd": null,
+			"ps2": [
+				"0x1D7C",
+				1,
+				18432
+			],
+			"how": "ps2_only",
+			"fill": "glyphs",
+			"why": "pictures of the name letters (4 names, 16 letters, 288 bytes each) drawn from font 4 when a name is entered; the HD keeps only the text",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					184,
+					"u8 nameData[0x4800];"
+				],
+				[
+					"decomp/src/smt3/nme/Nme_Init.c",
+					370,
+					"source = frDecodeFontImage(4, fontNo);"
+				],
+				[
+					"decomp/src/smt3/nme/Nme_Init.c",
+					371,
+					"destination = &((nmeNameGlyphImages_t *)nmeFontGlobalWork->nameData)[target][bitmapIndex];"
+				]
+			]
+		},
+		{
+			"name": "name_nums",
+			"hd_fields": [
+				"name_nums00..03"
+			],
+			"hd": [
+				"0x1E5E",
+				1,
+				8
+			],
+			"ps2": [
+				"0x657C",
+				1,
+				8
+			],
+			"how": "same",
+			"why": "two lengths per name (4 names); their sum is each name_code's length in both saves",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					191,
+					"u8 nameCode[0xDC];"
+				],
+				[
+					"decomp/src/smt3/nme/Nme_Init.c",
+					340,
+					"nameCode[(s32)target * 2 + row] = count;"
+				]
+			]
+		},
+		{
+			"name": "name_code",
+			"hd_fields": [
+				"name_code00..03"
+			],
+			"hd": [
+				"0x1E66",
+				2,
+				80
+			],
+			"ps2": [
+				"0x6584",
+				2,
+				64
+			],
+			"how": "text",
+			"strings": 4,
+			"why": "4 full names, 20 characters each in the HD, 16 codes each on the PS2",
+			"cite": [
+				[
+					"decomp/src/smt3/nme/Nme_Init.c",
+					361,
+					"nameCode[8 + (s32)target * 0x20 + (s32)glyphCodeIndex * 2] = decoded >> 8;"
+				]
+			]
+		},
+		{
+			"name": "cname_code00",
+			"hd_fields": [
+				"cname_code00"
+			],
+			"hd": [
+				"0x1F06",
+				2,
+				10
+			],
+			"ps2": [
+				"0x6604",
+				2,
+				10
+			],
+			"how": "text",
+			"strings": 1,
+			"why": "the hero's short name",
+			"cite": [
+				[
+					"decomp/src/smt3/nme/Nme_Init.c",
+					398,
+					"nameCode[0x88 + index * 2] = decoded >> 8;"
+				]
+			]
+		},
+		{
+			"name": "cname_code01..03",
+			"hd_fields": [
+				"cname_code01..03"
+			],
+			"hd": [
+				"0x1F1A",
+				2,
+				30
+			],
+			"ps2": null,
+			"how": "hd_only",
+			"why": "the friends' short names (katakana in both saves); the PS2 game writes only the hero's short name"
+		},
+		{
+			"name": "ps2_6618",
+			"hd_fields": [],
+			"hd": null,
+			"ps2": [
+				"0x6618",
+				1,
+				60
+			],
+			"how": "ps2_only",
+			"fill": "zero",
+			"why": "the rest of the short-name codes; zero in the PS2 save checked",
+			"cite": [
+				[
+					"decomp/src/smt3/nme/Nme_Init.c",
+					398,
+					"nameCode[0x88 + index * 2] = decoded >> 8;"
+				]
+			]
+		},
+		{
+			"name": "cname_nums0",
+			"hd_fields": [
+				"cname_nums"
+			],
+			"hd": [
+				"0x1F56",
+				1,
+				1
+			],
+			"ps2": [
+				"0x6654",
+				1,
+				1
+			],
+			"how": "same",
+			"why": "the hero's short-name length",
+			"cite": [
+				[
+					"decomp/src/smt3/nme/Nme_Init.c",
+					404,
+					"nameCode[0xD8] = byteCount;"
+				]
+			]
+		},
+		{
+			"name": "cname_nums1..3",
+			"hd_fields": [
+				"cname_nums"
+			],
+			"hd": [
+				"0x1F57",
+				1,
+				3
+			],
+			"ps2": null,
+			"how": "hd_only",
+			"why": "the friends' short-name lengths"
+		},
+		{
+			"name": "ps2_6655",
+			"hd_fields": [],
+			"hd": null,
+			"ps2": [
+				"0x6655",
+				1,
+				3
+			],
+			"how": "ps2_only",
+			"fill": "zero",
+			"why": "zero in the PS2 save checked",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					191,
+					"u8 nameCode[0xDC];"
+				]
+			]
+		},
+		{
+			"name": "fldSave.PushBlock",
+			"hd_fields": [
+				"fldSave.PushBlock00..39"
+			],
+			"hd": [
+				"0x1F5A",
+				960,
+				40
+			],
+			"ps2": [
+				"0x6658",
+				960,
+				40
+			],
+			"how": "same",
+			"why": "40 blocks of 32 flag rows of 30 bytes; the 16 bytes of -1 (animeId2) sit at the same place in each row in both",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					192,
+					"fldGbTypeBlock_t gb[48];"
+				],
+				[
+					"decomp/src/smt3/field/fldGlobal.c",
+					81,
+					"for (i = 0; i < 0x28; i++) {"
+				],
+				[
+					"decomp/src/smt3/field/fldGlobal.c",
+					89,
+					"DDS3_GBWK->gb[i].flags[j].animeId2[k] = -1;"
+				]
+			]
+		},
+		{
+			"name": "fldSave.amap",
+			"hd_fields": [
+				"fldSave.amap"
+			],
+			"hd": [
+				"0xB55A",
+				4,
+				960
+			],
+			"ps2": [
+				"0xFC58",
+				8,
+				960
+			],
+			"how": "int",
+			"why": "the map: 30 rooms of 32 rows; 4 bytes per row in the HD, 8 on the PS2; every set PS2 row in the PS2 save checked is inside the HD row's bits",
+			"cite": [
+				[
+					"decomp/src/smt3/field/fldAutoMap.c",
+					1822,
+					"+ 0xFC58 + (room * 32 + index) * 8) |= (u64)1 << bit;"
+				]
+			]
+		},
+		{
+			"name": "fldSave.takara",
+			"hd_fields": [
+				"fldSave.takara"
+			],
+			"hd": [
+				"0xC45A",
+				1,
+				32
+			],
+			"ps2": [
+				"0x11A58",
+				1,
+				32
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					193,
+					"u8 takaraOpen[0x20];"
+				],
+				[
+					"decomp/src/smt3/field/fldGlobal.c",
+					73,
+					"DDS3_GBWK->takaraOpen[i] = 0;"
+				]
+			]
+		},
+		{
+			"name": "fldSave.tmnltype",
+			"hd_fields": [
+				"fldSave.tmnltype"
+			],
+			"hd": [
+				"0xC47A",
+				2,
+				1
+			],
+			"ps2": [
+				"0x11A78",
+				2,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					194,
+					"s16 previewX;"
+				]
+			]
+		},
+		{
+			"name": "fldSave.tmnlid",
+			"hd_fields": [
+				"fldSave.tmnlid"
+			],
+			"hd": [
+				"0xC47C",
+				2,
+				1
+			],
+			"ps2": [
+				"0x11A7A",
+				2,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					195,
+					"s16 previewY;"
+				]
+			]
+		},
+		{
+			"name": "fldSave.AnahoriCnt",
+			"hd_fields": [
+				"fldSave.AnahoriCnt"
+			],
+			"hd": [
+				"0xC47E",
+				4,
+				1
+			],
+			"ps2": [
+				"0x11A7C",
+				4,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					196,
+					"s32 moonAnahoriCount;"
+				]
+			]
+		},
+		{
+			"name": "fldSave.takara2",
+			"hd_fields": [
+				"fldSave.takara2"
+			],
+			"hd": [
+				"0xC482",
+				1,
+				32
+			],
+			"ps2": [
+				"0x11A80",
+				1,
+				32
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					197,
+					"u8 takaraOpenEx[0x20];"
+				]
+			]
+		},
+		{
+			"name": "fldSave.pub",
+			"hd_fields": [
+				"fldSave.pub"
+			],
+			"hd": [
+				"0xC4A2",
+				1,
+				24
+			],
+			"ps2": [
+				"0x11AA0",
+				1,
+				24
+			],
+			"how": "same",
+			"why": "the settings blocks begin right after 24 bytes",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					198,
+					"u8 reserved11AA0[0x18];"
+				]
+			]
+		},
+		{
+			"name": "config_data",
+			"hd_fields": [
+				"config_data_audio",
+				"config_data_game",
+				"config_data_graphics",
+				"config_data_display",
+				"config_data_gamepad",
+				"config_data_keyboard"
+			],
+			"hd": [
+				"0xC4BA",
+				1,
+				6144
+			],
+			"ps2": null,
+			"how": "hd_only",
+			"why": "the PC version's settings, six blocks of 0x400 bytes"
+		},
+		{
+			"name": "configFlags",
+			"hd_fields": [],
+			"hd": null,
+			"ps2": [
+				"0x11AB8",
+				4,
+				1
+			],
+			"how": "ps2_only",
+			"fill": "template",
+			"why": "the PS2 settings; kept from your own PS2 save",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					199,
+					"s32 configFlags;"
+				]
+			]
+		},
+		{
+			"name": "dmy",
+			"hd_fields": [
+				"dmy"
+			],
+			"hd": [
+				"0xDCBA",
+				4,
+				1
+			],
+			"ps2": [
+				"0x11ABC",
+				4,
+				1
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					200,
+					"u8 reserved11ABC[4];"
+				]
+			]
+		},
+		{
+			"name": "hearts_sk",
+			"hd_fields": [
+				"hearts_sk00..31"
+			],
+			"hd": [
+				"0xDCBE",
+				2,
+				384
+			],
+			"ps2": [
+				"0x11AC0",
+				2,
+				384
+			],
+			"how": "same",
+			"why": "12 skills per Magatama; row 1 holds the hero's first skills in save 0",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					203,
+					"u16 heartsSkills[32][12];"
+				]
+			]
+		},
+		{
+			"name": "hearts_up_param",
+			"hd_fields": [
+				"hearts_up_param00..31"
+			],
+			"hd": [
+				"0xDFBE",
+				1,
+				192
+			],
+			"ps2": [
+				"0x11DC0",
+				1,
+				192
+			],
+			"how": "same",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					204,
+					"u8 hearts_up_param[32][6];"
+				]
+			]
+		},
+		{
+			"name": "encyc_record",
+			"hd_fields": [
+				"encyc_record"
+			],
+			"hd": [
+				"0xE07E",
+				1,
+				32400
+			],
+			"ps2": [
+				"0x11E80",
+				1,
+				32400
+			],
+			"how": "same",
+			"why": "a count, 12 spare bytes and 184 records of 176 bytes; the count equals the records in use in both saves",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					205,
+					"mselSaveData_t encyclopedia;"
+				],
+				[
+					"decomp/include/facility.h",
+					224,
+					"fclencyceelem_t records[184];"
+				]
+			]
+		},
+		{
+			"name": "amap31",
+			"hd_fields": [
+				"amap31"
+			],
+			"hd": [
+				"0x15F0E",
+				4,
+				256
+			],
+			"ps2": [
+				"0x19D10",
+				8,
+				256
+			],
+			"how": "int",
+			"why": "the map of rooms 30 to 37, 4 bytes per row in the HD, 8 on the PS2",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					217,
+					"u8 reserved19D10[0x800];"
+				],
+				[
+					"decomp/src/smt3/field/fldAutoMap.c",
+					1818,
+					"u32 ofs = 0x17F10 + (room * 32 + index) * 8;"
+				],
+				[
+					"decomp/src/smt3/field/fldAutoMap.c",
+					2052,
+					"u64 *row = (u64 *)(gb + 0x19D10 + i * 256);"
+				]
+			]
+		},
+		{
+			"name": "amapEX",
+			"hd_fields": [
+				"amapEX"
+			],
+			"hd": [
+				"0x1630E",
+				4,
+				64
+			],
+			"ps2": null,
+			"how": "hd_only",
+			"why": "two more map rooms; the PS2 block ends right after amap31",
+			"cite": [
+				[
+					"decomp/include/newdata.h",
+					219,
+					"SIZE_CHECK(dds3GlobalWorkSizeCheck, dds3GlobalWork_t, 0x1A510);"
+				]
+			]
+		}
+	]
+}
